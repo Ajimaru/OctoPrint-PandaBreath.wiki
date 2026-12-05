@@ -7,7 +7,9 @@ target temperature, mode (auto, manual, dry) and power, filament drying with pre
 countdown, and several independent safety guards. Settings are described on the
 [Configuration](Configuration) page, the safety mechanisms on the [Safety](Safety) page.
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-PandaBreath/3070e050705181fabb831361bbdb12f651eb0d7a/assets/img/status.png" width="588" alt="Status subtab with live values and temperature chart">
+The interface follows OctoPrint's language setting; English and German are included.
+
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-PandaBreath/99b2a5d14c59dfc7609f04adf3e3366e572b5e49/assets/img/status.png" width="588" alt="Status subtab with live values and temperature chart">
 
 ## How it works
 
@@ -129,7 +131,7 @@ The plugin stores no device state outside OctoPrint's own settings.
 
 ### Sidebar
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-PandaBreath/3070e050705181fabb831361bbdb12f651eb0d7a/assets/img/sidebar.png" width="300" alt="Sidebar widget with status, auto-mode summary, Lock and E-STOP">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-PandaBreath/99b2a5d14c59dfc7609f04adf3e3366e572b5e49/assets/img/sidebar.png" width="300" alt="Sidebar widget with status, auto-mode summary, Lock and E-STOP">
 
 A read-only status view: chamber temperature, power, mode, connection and paired printer,
 plus a summary for the current mode (manual setpoint, auto thresholds, or dry preset and
@@ -146,11 +148,11 @@ countdown). **Lock**, **Unlock** and **E-STOP** sit at the bottom.
 | Network  | Paired printer and reachability, the device's LAN and AP settings, firmware, recent responses. |
 | Debug    | Frame ring buffer and persistent frame log (only when the debug panel is enabled).            |
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-PandaBreath/3070e050705181fabb831361bbdb12f651eb0d7a/assets/img/chamber.png" width="588" alt="Chamber subtab with power, mode, target and auto thresholds">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-PandaBreath/99b2a5d14c59dfc7609f04adf3e3366e572b5e49/assets/img/chamber.png" width="588" alt="Chamber subtab with power, mode, target and auto thresholds">
 
 ### Filament drying
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-PandaBreath/3070e050705181fabb831361bbdb12f651eb0d7a/assets/img/drying.png" width="588" alt="Drying subtab with presets, custom target and timer">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-PandaBreath/99b2a5d14c59dfc7609f04adf3e3366e572b5e49/assets/img/drying.png" width="588" alt="Drying subtab with presets, custom target and timer">
 
 Pick **PLA**, **PETG / ABS** or **Custom** (target 40–60 °C plus a timer), switch the chamber
 to dry mode and press **Prepare drying**. The dialog asks you to park the bed and toolhead
@@ -160,7 +162,7 @@ movement until the cycle stops. Custom target and timer can be saved as named pr
 
 ### Emergency stop
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-PandaBreath/3070e050705181fabb831361bbdb12f651eb0d7a/assets/img/safety.png" width="588" alt="Safety subtab with Lock, Unlock and E-STOP">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-PandaBreath/99b2a5d14c59dfc7609f04adf3e3366e572b5e49/assets/img/safety.png" width="588" alt="Safety subtab with Lock, Unlock and E-STOP">
 
 Available in the sidebar, the Safety subtab and optionally the navbar. It sends a single `work_on: false` frame, the same stop the device's own web interface uses, which also ends
 a running dry cycle. A local safety lock is engaged; an admin must **Unlock** to resume.
