@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`535798c`](https://github.com/Ajimaru/OctoPrint-PandaBreath/commit/535798cbcee629011a6b0e7ba203e92a9d8b19bd)
+> Generated from the Python docstrings and JSDoc comments at commit [`e59fafd`](https://github.com/Ajimaru/OctoPrint-PandaBreath/commit/e59fafde82ea5a9e14d21fbee3a4395f41d85303)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_pandabreath`](#octoprint_pandabreath) · [`octoprint_pandabreath.controller`](#octoprint_pandabreathcontroller) · [`octoprint_pandabreath.frame_log`](#octoprint_pandabreathframe_log) · [`octoprint_pandabreath.mqtt_bridge`](#octoprint_pandabreathmqtt_bridge) · [`octoprint_pandabreath.protocol`](#octoprint_pandabreathprotocol)
