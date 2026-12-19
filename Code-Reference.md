@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`c56901e`](https://github.com/Ajimaru/OctoPrint-PandaBreath/commit/c56901e2378550caf7ec3dfcce3ce2daca9d2137)
+> Generated from the Python docstrings and JSDoc comments at commit [`3b1640e`](https://github.com/Ajimaru/OctoPrint-PandaBreath/commit/3b1640ed275fa4e70a7cdd5343ff384e5c5f8bf1)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_pandabreath`](#octoprint_pandabreath) · [`octoprint_pandabreath.controller`](#octoprint_pandabreathcontroller) · [`octoprint_pandabreath.frame_log`](#octoprint_pandabreathframe_log) · [`octoprint_pandabreath.mqtt_bridge`](#octoprint_pandabreathmqtt_bridge) · [`octoprint_pandabreath.protocol`](#octoprint_pandabreathprotocol)
@@ -581,7 +581,9 @@ callers do not have to deal with it.
 
 **`start()`**
 
-_No docstring._
+Start the background thread for the configured connection mode.
+
+Does nothing when the thread is already running.
 
 **`force_reconnect()`**
 
@@ -596,11 +598,12 @@ reliable way to refresh runtime state on demand.
 
 **`stop()`**
 
-_No docstring._
+Stop the background thread, close the socket and mark the adapter
+disconnected.
 
 **`is_connected()`**
 
-_No docstring._
+Return whether a Panda Breath connection is currently established.
 
 **`last_rx_timestamp()`**
 
@@ -614,7 +617,7 @@ before the socket dropped.
 
 **`is_observe_only()`**
 
-_No docstring._
+Return whether the adapter only observes traffic and never sends commands.
 
 **`get_frame_history()`**
 
@@ -648,7 +651,7 @@ View model behind the Panda Breath tab, sidebar widget, navbar E-stop and settin
 - `parameters` (Array): Injected view models: login state, settings and the printer's state and temperature view models.
 
 <details>
-<summary>Members (51)</summary>
+<summary>Members (53)</summary>
 
 **`_latestTempSample(series)`**
 
@@ -730,6 +733,17 @@ Format an epoch timestamp as time of day with milliseconds.
 
 **Returns (string):** Formatted time.
 
+**`pad(n, w)`**
+
+Left-pad a number with zeros.
+
+**Parameters**
+
+- `n` (number): Number to pad.
+- `[w=2]` (number): Minimum width.
+
+**Returns (string):** Zero-padded number.
+
 **`withDisplay(entry)`**
 
 Add a formatted timestamp to a frame history entry.
@@ -750,6 +764,16 @@ Format a number with one decimal and a unit; missing values show a dash.
 - `[unit]` (string): Unit suffix.
 
 **Returns (string):** Display text.
+
+**`pad(n)`**
+
+Pad a number below ten with a leading zero.
+
+**Parameters**
+
+- `n` (number): Number to pad.
+
+**Returns (string):** Two-digit number.
 
 **`intDisplay(obs, unit)`**
 
