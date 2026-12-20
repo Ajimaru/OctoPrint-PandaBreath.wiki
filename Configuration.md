@@ -6,7 +6,7 @@ All settings live under **Settings → PandaBreath** in OctoPrint. This page
 documents every setting, its default, and what it does. Safety-related
 settings are cross-referenced to the [Safety](Safety) page.
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-PandaBreath/3b1640ed275fa4e70a7cdd5343ff384e5c5f8bf1/assets/img/settings.png" width="640" alt="PandaBreath settings dialog">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-PandaBreath/563c16af6bb0666713b9ea7464944b2396c45ed2/assets/img/settings.png" width="640" alt="PandaBreath settings dialog">
 
 ## Connection
 

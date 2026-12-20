@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`3b1640e`](https://github.com/Ajimaru/OctoPrint-PandaBreath/commit/3b1640ed275fa4e70a7cdd5343ff384e5c5f8bf1)
+> Generated from the Python docstrings and JSDoc comments at commit [`563c16a`](https://github.com/Ajimaru/OctoPrint-PandaBreath/commit/563c16af6bb0666713b9ea7464944b2396c45ed2)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_pandabreath`](#octoprint_pandabreath) · [`octoprint_pandabreath.controller`](#octoprint_pandabreathcontroller) · [`octoprint_pandabreath.frame_log`](#octoprint_pandabreathframe_log) · [`octoprint_pandabreath.mqtt_bridge`](#octoprint_pandabreathmqtt_bridge) · [`octoprint_pandabreath.protocol`](#octoprint_pandabreathprotocol)
@@ -159,7 +159,7 @@ Software-update hook payload for OctoPrint's update manager.
 #### Functions
 
 <details>
-<summary>Functions (2)</summary>
+<summary>Functions (4)</summary>
 
 **`validate_custom_preset(name, target, hours)`**
 
@@ -168,6 +168,19 @@ Validate + normalise a custom-preset triple.
 Returns a clean ``{"name", "target", "hours"}`` dict or raises
 ``ValueError`` with a user-safe message. Target/timer reuse the device
 dry-mode bounds so a saved preset can always be applied.
+
+**`fw_is_compatible(raw)`**
+
+Return whether a firmware version belongs to a line the plugin supports.
+
+**`parse_fw_history(text)`**
+
+Find the newest firmware versions in BTT's Panda Breath docs.
+
+Entries under "## Firmware History" are newest first and read either
+"V1.0.5" or "04.00.00.02".
+
+**Returns:** ``(latest_compatible, newer_incompatible)``: the newest version the plugin supports, and the newest incompatible version listed above it, each None if there is none.
 
 **`fw_supports_mqtt(raw)`**
 
@@ -651,7 +664,7 @@ View model behind the Panda Breath tab, sidebar widget, navbar E-stop and settin
 - `parameters` (Array): Injected view models: login state, settings and the printer's state and temperature view models.
 
 <details>
-<summary>Members (53)</summary>
+<summary>Members (54)</summary>
 
 **`_latestTempSample(series)`**
 
@@ -679,6 +692,12 @@ decides whether it counts towards this check.
 - `match` (Function): Receives an entry name and returns true if it counts.
 
 **Returns (boolean):** True if a matching heater is set or hot.
+
+property **`incompatibleFwText`**
+
+Warning for a newer firmware the plugin cannot work with.
+
+**Returns (string):** Warning text, or "" if there is no such firmware.
 
 **`_normFw(v)`**
 
