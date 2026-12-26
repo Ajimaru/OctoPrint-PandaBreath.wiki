@@ -1,12 +1,12 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`563c16a`](https://github.com/Ajimaru/OctoPrint-PandaBreath/commit/563c16af6bb0666713b9ea7464944b2396c45ed2)
+> Generated from the Python docstrings and JSDoc comments at commit [`600ede1`](https://github.com/Ajimaru/OctoPrint-PandaBreath/commit/600ede1e8fef87dee4bb86400f40079a9523a142)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_pandabreath`](#octoprint_pandabreath) · [`octoprint_pandabreath.controller`](#octoprint_pandabreathcontroller) · [`octoprint_pandabreath.frame_log`](#octoprint_pandabreathframe_log) · [`octoprint_pandabreath.mqtt_bridge`](#octoprint_pandabreathmqtt_bridge) · [`octoprint_pandabreath.protocol`](#octoprint_pandabreathprotocol)
 
-**JavaScript:** [`octoprint_pandabreath/static/js/pandabreath.js`](#octoprint_pandabreathstaticjspandabreathjs)
+**JavaScript:** [`octoprint_pandabreath/static/js/pandabreath.js`](#octoprint_pandabreathstaticjspandabreathjs) · [`octoprint_pandabreath/static/js/settings_help.js`](#octoprint_pandabreathstaticjssettings_helpjs)
 
 ## Python
 
@@ -24,7 +24,7 @@ Hooks into OctoPrint's lifecycle, settings, API, event bus, GCODE-
 queuing hook and print-starting hook.
 
 <details>
-<summary>Methods (23)</summary>
+<summary>Methods (24)</summary>
 
 **`__init__()`**
 
@@ -61,6 +61,10 @@ Declare sidebar, settings and navbar templates.
 The navbar entry is always registered; its visibility is bound to
 the ``navbar_estop_enabled`` setting via ``data_bind`` so toggling
 the option takes effect without an OctoPrint reload.
+
+**`get_template_vars()`**
+
+Expose the plugin version to the settings header.
 
 **`is_template_autoescaped()`**
 
@@ -1055,5 +1059,45 @@ to call from anywhere: bails out if the tab is not in the DOM
 **`confirmEmergencyStop()`**
 
 Ask for confirmation, then trigger the emergency stop.
+
+</details>
+
+### `octoprint_pandabreath/static/js/settings_help.js`
+
+"?" help icons in the settings. This file and css/settings_help.css are the same in
+all of Ajimaru's plugins except for the prefix, which keeps plugins with different
+versions of it from getting in each other's way. The icons come from the help()
+macro at the top of the settings template.
+
+<details>
+<summary>Members (4)</summary>
+
+**`getBubble()`**
+
+Return the bubble that shows the help text, creating it on first use. It sits in
+the body, so neither the dialog's scroll area nor a dimmed section affects it.
+
+**Returns (HTMLElement):** The bubble.
+
+**`placeBubble(icon)`**
+
+Place the bubble above an icon, or below it without enough room above, and keep it
+inside the window.
+
+**Parameters**
+
+- `icon` (HTMLElement): The icon whose help is shown.
+
+**`hideHelp()`**
+
+Hide the bubble.
+
+**`showHelp(icon)`**
+
+Show the help text of an icon.
+
+**Parameters**
+
+- `icon` (HTMLElement): The hovered, focused or tapped icon.
 
 </details>
